@@ -43,56 +43,7 @@ En esta entrega no están los días 9, 10 y 11.
 
 ## Cómo compilar
 
-Hace falta `g++` con soporte de C++17. Desde la carpeta de la entrega, en el terminal (bash):
-
-### Compilar todo
-
-```bash
-make
-```
-
-### Compilar un día concreto (las dos partes)
-
-```bash
-make dia1
-make dia2
-make dia3
-make dia4
-make dia5
-make dia6
-make dia7
-make dia8
-make dia12
-```
-
-### Compilar una parte concreta
-
-```bash
-make dia1_parte1
-make dia1_parte2
-make dia2_parte1
-make dia2_parte2
-make dia3_parte1
-make dia3_parte2
-make dia4_parte1
-make dia4_parte2
-make dia5_parte1
-make dia5_parte2
-make dia6_parte1
-make dia6_parte2
-make dia7_parte1
-make dia7_parte2
-make dia8_parte1
-make dia8_parte2
-```
-
-### Borrar los ejecutables
-
-```bash
-make clean
-```
-
-### Compilar sin `make`
+Desde la carpeta de la entrega, en el terminal (bash):
 
 Cada programa se compila con una sola orden. Por ejemplo:
 
