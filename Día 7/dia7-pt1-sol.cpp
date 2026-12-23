@@ -12,6 +12,9 @@ struct Punto {
     long long x, y;
 };
 
+// Tipos de regla para localizar un objeto:
+// FIJO = coordenadas directas, DESPLAZADO = desplazamiento desde otro objeto,
+// ENTRE = punto medio entre otros dos objetos
 enum TipoRegla {
     FIJO,
     DESPLAZADO,
@@ -20,15 +23,19 @@ enum TipoRegla {
 
 struct Regla {
     TipoRegla tipo;
-    Punto p;
-    string ref1;
-    string ref2;
+    Punto p;      // coordenadas (FIJO) o desplazamiento (DESPLAZADO)
+    string ref1;  // objeto de referencia
+    string ref2;  // segundo objeto de referencia (solo ENTRE)
 };
 
+// Reglas de cada objeto (puede tener varias alternativas)
 unordered_map<string, vector<Regla>> reglas;
+// Memoización: coordenadas ya calculadas
 unordered_map<string, Punto> memo;
+// Objetos en proceso de resolución, para detectar dependencias circulares
 unordered_set<string> visitando;
 
+// Convierte "x,y" en un Punto
 Punto parsearCoordenadas(const string& str) {
     size_t coma = str.find(',');
     long long x = stoll(str.substr(0, coma));
@@ -36,24 +43,27 @@ Punto parsearCoordenadas(const string& str) {
     return {x, y};
 }
 
+// Calcula las coordenadas de un objeto; devuelve false si no se pueden determinar
 bool resolver(const string& nombre, Punto& resultado) {
     if (memo.count(nombre)) {
         resultado = memo[nombre];
         return true;
     }
 
+    // Si ya se está resolviendo, hay un ciclo: esta ruta no sirve
     if (visitando.count(nombre)) {
         return false;
     }
     visitando.insert(nombre);
 
+    // Se prueban las reglas hasta encontrar una que se pueda resolver
     for (const auto& r : reglas[nombre]) {
         if (r.tipo == FIJO) {
             memo[nombre] = r.p;
             resultado = r.p;
             visitando.erase(nombre);
             return true;
-        } 
+        }
         else if (r.tipo == DESPLAZADO) {
             Punto p1;
             if (resolver(r.ref1, p1)) {
@@ -63,7 +73,7 @@ bool resolver(const string& nombre, Punto& resultado) {
                 visitando.erase(nombre);
                 return true;
             }
-        } 
+        }
         else if (r.tipo == ENTRE) {
             Punto p1, p2;
             if (resolver(r.ref1, p1) && resolver(r.ref2, p2)) {
@@ -87,6 +97,8 @@ int main() {
         return 1;
     }
 
+    // Lectura de reglas. Formatos de línea:
+    //   X is at x,y  |  X is between A and B  |  X is dx,dy from A
     string linea;
     while (getline(archivo, linea)) {
         if (linea.empty()) continue;
@@ -99,12 +111,12 @@ int main() {
             string coords;
             ss >> coords;
             reglas[destino].push_back({FIJO, parsearCoordenadas(coords), "", ""});
-        } 
+        }
         else if (tipo_str == "between") {
             string ref1, and_word, ref2;
             ss >> ref1 >> and_word >> ref2;
             reglas[destino].push_back({ENTRE, {0, 0}, ref1, ref2});
-        } 
+        }
         else {
             string from_word, ref1;
             ss >> from_word >> ref1;
