@@ -10,7 +10,7 @@ Herramienta utilizada
 Para que se uso
 ---------------
 - Documentación: redacción del README.md
-- Días 1 a 8 - 12: consulta sobre qué bibliotecas estándar de C++ incluir para
+- Todos los días: consulta sobre qué bibliotecas estándar de C++ incluir para
   cada problemay consultas de cómo realizar el problema.
 
 Prompts principales (uno por dia)
