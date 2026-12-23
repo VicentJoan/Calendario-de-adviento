@@ -5,14 +5,13 @@ Herramienta utilizada
 ---------------------
 - Perplexity.
 - Gemini.
+- Github copilot.
 
 Para que se uso
 ---------------
 - Documentación: redacción del README.md
-- Días 1 a 8: consulta sobre qué bibliotecas estándar de C++ incluir para
-  cada problema.
-- Día 12: revisión de day12.cpp (uso de long long en las distancias para
-  evitar desbordamiento).
+- Días 1 a 8 - 12: consulta sobre qué bibliotecas estándar de C++ incluir para
+  cada problemay consultas de cómo realizar el problema.
 
 Prompts principales (uno por dia)
 ---------------------------------
@@ -45,5 +44,5 @@ Dia 7  "¿Qué bibliotecas necesito para interpretar reglas entre puntos?
 Dia 8  "¿Qué bibliotecas necesito y cómo puedo generar paso a paso la
        cadena de la parte 1? En la parte 2, ¿cómo obtengo una posición
        muy grande por recursión sin construir toda la cadena?"
-Dia 12 "Revisa day12.cpp y ayúdame a comprobar el uso de long long en
-       distancias y resultados para evitar desbordamientos."
+Dia 12 "¿Qué bibliotecas necesito? Revisa day12.cpp y ayúdame a comprobar 
+        el uso de long long en distancias y resultados para evitar desbordamientos."
