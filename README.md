@@ -3,14 +3,14 @@
 Soluciones en C++ de los días **1 a 8 y 12**, con sus dos partes cuando las hay (el día 12 es una única parte).
 En esta entrega no están los días 9, 10 y 11.
 
-> El uso de herramientas de IA generativa está documentado en `README.txt`.
+> El uso de herramientas de IA generativa está documentado en `IA.txt`.
 
 ## Contenido de la entrega
 
 | Fichero | Descripción |
 | --- | --- |
 | `README.md` | Este fichero |
-| `README.txt` | Declaración de uso de IA generativa y prompts principales |
+| `IA.txt` | Declaración de uso de IA generativa y prompts principales |
 | `Primerdia.cpp`, `Primerdia-2.cpp` | Día 1, partes 1 y 2 |
 | `Dia2.cpp`, `Dia2-2.cpp` | Día 2, partes 1 y 2 |
 | `Dia3.cpp`, `Dia3-2.cpp` | Día 3, partes 1 y 2 |

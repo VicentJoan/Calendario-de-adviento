@@ -9,31 +9,41 @@ Herramienta utilizada
 Para que se uso
 ---------------
 - Documentación: redacción del README.md
-- En todos los días: "Para este problema, que bibliotecas necesito incluir?"
-
-- Dia 12: revision de day12.cpp (uso de long long en las distancias para
+- Días 1 a 8: consulta sobre qué bibliotecas estándar de C++ incluir para
+  cada problema.
+- Día 12: revisión de day12.cpp (uso de long long en las distancias para
   evitar desbordamiento).
 
 Prompts principales (uno por dia)
 ---------------------------------
-Aviso: los prompts de los dias 1 a 8 son una reconstruccion aproximada y
-estan marcados [CONFIRMAR]. Deben sustituirse por los reales o eliminarse.
-
-Dia 1  "Ayúdame a contar frecuencias con una tabla hash en pseudocódigo
-       y a sacar los 3 elementos mas repetidos."
-Dia 2  "Como puedo usar memoizacion para optimizar esta
-       recursion en C++?"
-Dia 3  "Como compruebo si cuatro puntos de una cuadricula
-       forman un cuadrado, incluso rotado?"
-Dia 4  "Como encuentro el periodo minimo de una secuencia
-       comprobando restos modulo L?"
-Dia 5  "Ayudame a plantear este problema como un BFS sobre
-       estados en C++."
-Dia 6  "Como represento una cuadricula como grafo con listas
-       de adyacencia y busco un nodo con BFS?"
-Dia 7  "Como resuelvo un sistema de ecuaciones lineales con
-       Gauss-Jordan en C++?"
-Dia 8  "Como calculo una posicion de una cadena generada sin
-       construirla entera?"
-Dia 12 "revision de day12.cpp con 
-       distancias en long long y comprobación del resultado con mi input."
+Dia 1  "¿Qué bibliotecas necesito para leer números de un fichero,
+       contar frecuencias con unordered_map y ordenar los resultados?
+       Ayúdame a obtener los tres valores más repetidos en la parte 1
+       y los tres menos repetidos en la parte 2."
+Dia 2  "¿Qué bibliotecas necesito para la parte 1 y cómo calculo la
+       distancia modular sobre seis colores? Para la parte 2, ¿cómo
+       uso memoización con el estado (posición, cantidades restantes)
+       para maximizar la distancia?"
+Dia 3  "¿Qué bibliotecas necesito para recorrer una cuadrícula?
+       ¿Cómo compruebo si cuatro símbolos '#' forman un cuadrado,
+       incluida una orientación rotada?"
+Dia 4  "¿Qué bibliotecas necesito para procesar cadenas con caracteres
+       '?' y colores? ¿Cómo encuentro el periodo mínimo comprobando
+       que todas las posiciones de cada clase módulo L sean compatibles?"
+Dia 5  "¿Qué bibliotecas necesito para representar los botones de la
+       parte 1 y enumerar resultados alcanzables? En la parte 2, ¿cómo
+       modelo los estados 0..9999 y uso BFS para sumar todos los valores
+       alcanzables sin ciclos?"
+Dia 6  "¿Qué bibliotecas necesito para crear un grafo con listas de
+       adyacencia y recorrerlo con BFS? ¿Cómo encuentro el nodo central
+       y, en la parte 2, deduzco las coordenadas locales de 2026 mediante
+       una transformación afín?"
+Dia 7  "¿Qué bibliotecas necesito para interpretar reglas entre puntos?
+       ¿Cómo puedo resolver dependencias con recursión y memoización en
+       la parte 1 y con un sistema lineal resuelto por Gauss-Jordan en
+       la parte 2?"
+Dia 8  "¿Qué bibliotecas necesito y cómo puedo generar paso a paso la
+       cadena de la parte 1? En la parte 2, ¿cómo obtengo una posición
+       muy grande por recursión sin construir toda la cadena?"
+Dia 12 "Revisa day12.cpp y ayúdame a comprobar el uso de long long en
+       distancias y resultados para evitar desbordamientos."
