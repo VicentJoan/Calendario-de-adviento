@@ -1,0 +1,39 @@
+DECLARACION DE USO DE IA GENERATIVA
+===================================
+
+Herramienta utilizada
+---------------------
+- Perplexity.
+- Gemini.
+
+Para que se uso
+---------------
+- Documentación: redacción del README.md
+- En todos los días: "Para este problema, que bibliotecas necesito incluir?"
+
+- Dia 12: revision de day12.cpp (uso de long long en las distancias para
+  evitar desbordamiento).
+
+Prompts principales (uno por dia)
+---------------------------------
+Aviso: los prompts de los dias 1 a 8 son una reconstruccion aproximada y
+estan marcados [CONFIRMAR]. Deben sustituirse por los reales o eliminarse.
+
+Dia 1  "Ayúdame a contar frecuencias con una tabla hash en pseudocódigo
+       y a sacar los 3 elementos mas repetidos."
+Dia 2  "Como puedo usar memoizacion para optimizar esta
+       recursion en C++?"
+Dia 3  "Como compruebo si cuatro puntos de una cuadricula
+       forman un cuadrado, incluso rotado?"
+Dia 4  "Como encuentro el periodo minimo de una secuencia
+       comprobando restos modulo L?"
+Dia 5  "Ayudame a plantear este problema como un BFS sobre
+       estados en C++."
+Dia 6  "Como represento una cuadricula como grafo con listas
+       de adyacencia y busco un nodo con BFS?"
+Dia 7  "Como resuelvo un sistema de ecuaciones lineales con
+       Gauss-Jordan en C++?"
+Dia 8  "Como calculo una posicion de una cadena generada sin
+       construirla entera?"
+Dia 12 "revision de day12.cpp con 
+       distancias en long long y comprobación del resultado con mi input."
