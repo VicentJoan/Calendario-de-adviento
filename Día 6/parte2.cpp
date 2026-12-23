@@ -10,10 +10,12 @@
 
 using namespace std;
 
+// Posición (fila, columna) de una luz dentro de la cuadrícula del grafo
 struct Punto {
     int r, c;
 };
 
+// BFS desde un nodo: devuelve la distancia (en enlaces) a cada nodo alcanzable
 unordered_map<int, int> bfs(int inicio, const unordered_map<int, unordered_set<int>>& grafo) {
     unordered_map<int, int> dist;
     queue<int> cola;
@@ -40,9 +42,11 @@ int main() {
         return 1;
     }
 
+    // Grafo no dirigido como lista de adyacencia
     unordered_map<int, unordered_set<int>> grafo;
     string linea;
 
+    // Cada línea tiene el formato "[...]u-v1,v2,...": se ignora lo que hay antes de ']'
     while (getline(archivo, linea)) {
         size_t corchete = linea.find(']');
         if (corchete != string::npos) {
@@ -65,6 +69,7 @@ int main() {
     }
     archivo.close();
 
+    // Lado de la cuadrícula cuadrada y esquinas (nodos con solo 2 enlaces)
     int lado = static_cast<int>(round(sqrt(grafo.size())));
     vector<int> esquinas;
     for (const auto& [nodo, vecinos] : grafo) {
@@ -73,6 +78,8 @@ int main() {
         }
     }
 
+    // Se toma una esquina e0 y otra e1 adyacente a ella en el borde
+    // (a distancia lado-1 de e0, en lugar de la esquina opuesta)
     int e0 = esquinas[0];
     auto dist0 = bfs(e0, grafo);
 
@@ -85,6 +92,7 @@ int main() {
     }
     auto dist1 = bfs(e1, grafo);
 
+    // Posición local (fila, columna) de cada luz a partir de sus distancias a e0 y e1
     unordered_map<int, Punto> pos_local;
     for (const auto& [u, _] : grafo) {
         int r = (dist0[u] + dist1[u] - (lado - 1)) / 2;
@@ -92,14 +100,18 @@ int main() {
         pos_local[u] = {r, c};
     }
 
+    // Posiciones locales de las luces 1, 2 y 3
     double r1 = pos_local[1].r, c1 = pos_local[1].c;
     double r2 = pos_local[2].r, c2 = pos_local[2].c;
     double r3 = pos_local[3].r, c3 = pos_local[3].c;
 
+    // Coordenadas reales conocidas de esas tres luces
     double X1 = 47, Y1 = 30;
     double X2 = 29, Y2 = 59;
     double X3 = 56, Y3 = 35;
 
+    // Transformación X = a*r + b*c + x0, Y = d*r + e*c + y0,
+    // resolviendo el sistema de ecuaciones con las 3 luces conocidas
     double dr2 = r2 - r1, dc2 = c2 - c1;
     double dr3 = r3 - r1, dc3 = c3 - c1;
     double det = dr2 * dc3 - dr3 * dc2;
@@ -119,6 +131,7 @@ int main() {
     double e = (dr2 * dY3 - dr3 * dY2) / det;
     double y0 = Y1 - d * r1 - e * c1;
 
+    // Se aplica la transformación a la luz 2026
     int r2026 = pos_local[2026].r;
     int c2026 = pos_local[2026].c;
 
