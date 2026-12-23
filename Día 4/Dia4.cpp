@@ -5,13 +5,15 @@
 
 using namespace std;
 
+// Devuelve el período mínimo L tal que la cadena s se puede completar
+// repitiendo un patrón de longitud L ('?' = carácter comodín)
 int periodoMinimo(const string& s) {
     int n = s.size();
-    
+
     for (int L = 1; L <= n; L++) {
         bool valido = true;
 
-        
+        // Las posiciones k, k+L, k+2L, ... deben tener todas el mismo color
         for (int k = 0; k < L; k++) {
             char color_fijo = '?';
             for (int i = k; i < n; i += L) {
@@ -33,7 +35,7 @@ int periodoMinimo(const string& s) {
 }
 
 int main() {
- 
+    // Prueba con los ejemplos del enunciado: la suma de períodos debe ser 16
     vector<string> ejemplos = {"rgbrgbrgbr", "?rv", "o??v???y", "??bg?v??", "??b?????", "???"};
     int suma_ejemplos = 0;
     for (const string& ej : ejemplos) suma_ejemplos += periodoMinimo(ej);
@@ -41,7 +43,7 @@ int main() {
 
     ifstream archivo("4.txt");
     if (!archivo.is_open()) {
-        cerr << "Error: No se pudo abrir Text.txt." << endl;
+        cerr << "Error: No se pudo abrir 4.txt." << endl;
         return 1;
     }
 
@@ -49,6 +51,7 @@ int main() {
     long long total_instrucciones = 0;
     int lineas_leidas = 0;
 
+    // Cada línea es un programa independiente: se suma su período mínimo
     while (getline(archivo, linea)) {
         if (!linea.empty() && linea.back() == '\r') {
             linea.pop_back();
