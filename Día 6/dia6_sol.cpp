@@ -10,6 +10,7 @@
 
 using namespace std;
 
+// BFS desde un nodo: devuelve la distancia (en enlaces) a cada nodo alcanzable
 unordered_map<int, int> bfs(int inicio, const unordered_map<int, unordered_set<int>>& grafo) {
     unordered_map<int, int> dist;
     queue<int> cola;
@@ -22,6 +23,7 @@ unordered_map<int, int> bfs(int inicio, const unordered_map<int, unordered_set<i
         cola.pop();
 
         for (int vecino : grafo.at(actual)) {
+            // Si el vecino no tiene distancia asignada, aún no se ha visitado
             if (dist.find(vecino) == dist.end()) {
                 dist[vecino] = dist[actual] + 1;
                 cola.push(vecino);
@@ -38,9 +40,11 @@ int main() {
         return 1;
     }
 
+    // Grafo no dirigido como lista de adyacencia
     unordered_map<int, unordered_set<int>> grafo;
     string linea;
 
+    // Cada línea tiene el formato "u-v1,v2,...": se enlaza u con cada v
     while (getline(archivo, linea)) {
         if (linea.empty()) continue;
 
@@ -59,10 +63,12 @@ int main() {
     }
     archivo.close();
 
+    // Las luces forman una cuadrícula cuadrada: lado = raíz del número de luces
     int total_luces = grafo.size();
     int lado = static_cast<int>(round(sqrt(total_luces)));
     cout << "Total de luces: " << total_luces << " (Cuadricula de " << lado << "x" << lado << ")\n";
 
+    // Las esquinas son los nodos con solo 2 enlaces
     vector<int> esquinas;
     for (const auto& [nodo, vecinos] : grafo) {
         if (vecinos.size() == 2) {
@@ -79,11 +85,13 @@ int main() {
     for (int e : esquinas) cout << e << " ";
     cout << "\n";
 
+    // Distancias desde cada esquina a todos los nodos
     vector<unordered_map<int, int>> distancias_por_esquina;
     for (int e : esquinas) {
         distancias_por_esquina.push_back(bfs(e, grafo));
     }
 
+    // El centro es el nodo que está a distancia (lado - 1) de las 4 esquinas
     int objetivo = lado - 1;
     for (const auto& [nodo, _] : grafo) {
         bool es_centro = true;
