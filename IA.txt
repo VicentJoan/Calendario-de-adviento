@@ -10,6 +10,7 @@ Herramienta utilizada
 Para que se uso
 ---------------
 - Documentación: redacción del README.md
+- Claridad del código: Se ha usado para implementar la mayoría de comentarios presentes en el código
 - Todos los días: consulta sobre qué bibliotecas estándar de C++ incluir para
   cada problemay consultas de cómo realizar el problema.
 
