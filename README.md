@@ -3,12 +3,14 @@
 Soluciones en C++ de los días **1 a 8 y 12**, con sus dos partes cuando las hay (el día 12 es una única parte).
 En esta entrega no están los días 9, 10 y 11.
 
+> El uso de herramientas de IA generativa está documentado en `README.txt`.
+
 ## Contenido de la entrega
 
 | Fichero | Descripción |
 | --- | --- |
 | `README.md` | Este fichero |
-| `Makefile` | Compila todos los programas |
+| `README.txt` | Declaración de uso de IA generativa y prompts principales |
 | `Primerdia.cpp`, `Primerdia-2.cpp` | Día 1, partes 1 y 2 |
 | `Dia2.cpp`, `Dia2-2.cpp` | Día 2, partes 1 y 2 |
 | `Dia3.cpp`, `Dia3-2.cpp` | Día 3, partes 1 y 2 |
@@ -19,9 +21,9 @@ En esta entrega no están los días 9, 10 y 11.
 | `dia8-pt1-sol.cpp`, `dia8-pt2-sol.cpp` | Día 8, partes 1 y 2 |
 | `day12.cpp` | Día 12 |
 
-## Técnicas empleadas en cada día
+## Técnicas y estructuras de datos por día
 
-| Día | Parte | Técnica |
+| Día | Parte | Técnica / estructura de datos |
 | --- | --- | --- |
 | 1 | 1 | **Tabla hash** (`unordered_map`) para contar frecuencias y **ordenación** por frecuencia descendente (los 3 más repetidos). |
 | 1 | 2 | Igual que la parte 1, pero ordenando por frecuencia ascendente (los 3 menos repetidos). |
@@ -41,11 +43,23 @@ En esta entrega no están los días 9, 10 y 11.
 | 8 | 2 | **Recursión** que calcula la letra de la posición pedida sin construir la cadena entera. |
 | 12 | única | **Recursión + programación dinámica** por nivel y tipo de sala. Caso base con **BFS** dentro de cada sala y paso recursivo con **Dijkstra** sobre los bloques hijos (divide y vencerás). |
 
+## Motivación personal
+
+| Día | Motivación |
+| --- | --- |
+| 1 | Es un buen punto de partida para practicar las tablas hash (contar frecuencias con `unordered_map`) y la ordenación, que son estructuras básicas de la asignatura. |
+| 2 | Permite ver cómo la memoización convierte una recursión exponencial en una solución eficiente, y comparar la versión simple (parte 1) con la de programación dinámica (parte 2). |
+| 3 | Es un problema geométrico donde se nota la diferencia entre fuerza bruta y una solución más inteligente con vectores. |
+| 4 | Sirve para razonar sobre periodos y restos módulo `L`, y para practicar la comprobación de propiedades sobre cadenas. |
+| 5 | Es un caso claro de modelar un problema como un grafo de estados y resolverlo con BFS, lo que enlaza con el tema de grafos. |
+| 6 | Combina grafos con listas de adyacencia y BFS en una cuadrícula, y la parte 2 obliga a pensar en coordenadas y transformaciones. |
+| 7 | Mezcla recursión con memoización y álgebra lineal (Gauss-Jordan), dos técnicas muy distintas en un mismo día. |
+| 8 | Permite comparar construir un resultado completo con calcular solo la posición pedida, que es una idea importante de eficiencia. |
+| 12 | Es el problema más completo del calendario: reúne recursión, programación dinámica, BFS y Dijkstra, y era un reto para aplicar varias técnicas a la vez. |
+
 ## Cómo compilar
 
-Desde la carpeta de la entrega, en el terminal (bash):
-
-Cada programa se compila con una sola orden. Por ejemplo:
+Desde la carpeta de la entrega, en el terminal (bash). Cada programa se compila con una sola orden:
 
 ```bash
 g++ -O2 -std=c++17 -o dia1_parte1 Primerdia.cpp
